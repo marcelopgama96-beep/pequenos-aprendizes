@@ -25,6 +25,6 @@ Foram retirados apenas o redirecionamento HTTPS imposto pela hospedagem original
 
 Origem: https://marcelopgama96.hotmart.host/pequenos-aprendizes-kit-com-1-000-atividades-para-educacao-infantil-em-pdf-896266b9-46ad-42a1-8ea9-28873f2d08eb
 
-## Amostra grátis
+## Galeria de atividades
 
-O botão "Baixar amostra grátis (PDF)" na apresentação inicial oferece download direto de `assets/Amostra_10_Atividades_Pequenos_Aprendizes.pdf`, sem cadastro. O PDF é servido pela mesma hospedagem da página.
+A seção `#atividades` apresenta dez páginas como imagens em um carrossel com navegação por botões, teclado e toque. As imagens ficam em `assets/atividades/` e o comportamento em `assets/carousel.js`. Não há PDF para download na versão atual.

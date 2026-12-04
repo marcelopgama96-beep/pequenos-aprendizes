@@ -46,7 +46,7 @@
       transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
       box-shadow: 0 20px 40px -15px rgba(75, 255, 201, 0.2);
     }
-    .sample-card {
+    .offer-card {
       position: relative;
       padding: 28px;
       border: 2px solid #4BFFC9;
@@ -55,7 +55,7 @@
       color: #102b25;
       box-shadow: 0 12px 40px rgba(75, 255, 201, 0.18);
     }
-    .sample-badge {
+    .offer-badge {
       display: inline-flex;
       padding: 6px 12px;
       border-radius: 999px;
@@ -66,29 +66,10 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .sample-card h2 { margin: 16px 0 10px; font-size: clamp(26px, 4vw, 34px); line-height: 1.15; font-weight: 800; }
-    .sample-card p { color: #30564b; font-size: 16px; line-height: 1.6; }
-    .sample-download {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      margin-top: 20px;
-      padding: 17px 20px;
-      border-radius: 14px;
-      background: #102b25;
-      color: #fff;
-      font-size: 17px;
-      font-weight: 800;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(16, 43, 37, 0.18);
-      transition: background-color .2s, transform .2s;
-    }
-    .sample-download:hover { background-color: #204c40; transform: translateY(-2px); }
-    .sample-download:focus-visible { outline: 3px solid #102b25; outline-offset: 4px; }
-    .sample-card .sample-note { margin-top: 12px; font-size: 13px; text-align: center; }
-    @media (max-width: 480px) { .sample-card { padding: 22px 18px; } .sample-download { font-size: 16px; } }
+    .offer-card h2 { margin: 16px 0 10px; font-size: clamp(26px, 4vw, 34px); line-height: 1.15; font-weight: 800; }
+    .offer-card p { color: #30564b; font-size: 16px; line-height: 1.6; }
+    .offer-card .offer-note { margin-top: 12px; font-size: 13px; text-align: center; }
+    @media (max-width: 480px) { .offer-card { padding: 22px 18px; } }
     .hero-purchase {
       display: flex;
       align-items: center;
@@ -121,13 +102,29 @@
       color: #461426;
       box-shadow: 0 12px 40px rgba(255, 90, 130, 0.2);
     }
-    .purchase-card .sample-badge { background: #461426; color: #ffd9e5; letter-spacing: .04em; }
+    .purchase-card .offer-badge { background: #461426; color: #ffd9e5; letter-spacing: .04em; }
     .purchase-card h2 { font-size: clamp(26px, 2.5vw, 34px); }
     .purchase-card p { color: #70354a; }
     .purchase-button { margin-top: 20px; min-height: 80px; padding: 20px 16px; background: #b6204c; border-color: #b6204c; color: #fff; font-size: 20px; box-shadow: 0 6px 18px rgba(182, 32, 76, .25); }
     .purchase-button:hover { background: #96183d; }
     .purchase-button:focus-visible { outline-color: #461426; }
-    #amostra-gratis, #produto { scroll-margin-top: 104px; }
+    #atividades, #produto { scroll-margin-top: 104px; }
+    .activity-gallery { padding: 28px; border: 1px solid rgba(75,255,201,.3); border-radius: 24px; background: #1a1a1e; min-width: 0; }
+    .gallery-label { color: #4bffc9; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .activity-gallery h2 { margin: 12px 0; font-size: clamp(26px, 4vw, 34px); font-weight: 800; line-height: 1.15; }
+    .activity-gallery > p { color: #a1a1aa; font-size: 16px; line-height: 1.6; }
+    .activity-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 20px; border-radius: 14px; background: #fff; overscroll-behavior-x: contain; }
+    .activity-slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+    .activity-slide img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; }
+    .gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+    .gallery-controls[hidden] { display: none; }
+    .gallery-controls button { min-height: 44px; padding: 10px 16px; border-radius: 10px; background: #4bffc9; color: #102b25; font-weight: 700; font-size: 16px; cursor: pointer; }
+    .gallery-controls button:disabled { opacity: .4; cursor: default; }
+    .gallery-controls button:hover:not(:disabled) { background: #2be0ab; }
+    .gallery-controls span { color: #e4e4e7; font-size: 14px; white-space: nowrap; }
+    .gallery-controls button:focus-visible, .activity-track:focus-visible { outline: 2px solid #4bffc9; outline-offset: 4px; }
+    .activity-gallery .gallery-hint { margin-top: 12px; text-align: center; font-size: 14px; }
+    @media(max-width:480px) { .activity-gallery { padding: 22px 16px; } }
   </style>
 
 </head>
@@ -172,15 +169,28 @@
               Mais praticidade para preparar suas aulas e tornar a aprendizagem divertida! O kit definitivo pronto para imprimir e utilizar com crianças de 4 a 5 anos.
             </p>
 
-            <section id="amostra-gratis" class="sample-card" aria-labelledby="sample-title">
-              <span class="sample-badge">Amostra 100% grátis</span>
-              <h2 id="sample-title">10 atividades para<br>baixar e experimentar!</h2>
-              <p>Conheça o material antes de comprar. Receba uma seleção de atividades em PDF, prontas para imprimir e usar com os pequenos.</p>
-              <a href="assets/Amostra_10_Atividades_Pequenos_Aprendizes.pdf" download="Amostra_10_Atividades_Pequenos_Aprendizes.pdf" class="sample-download">
-                <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4"></path></svg>
-                <span>Baixar minha amostra grátis</span>
-              </a>
-              <p class="sample-note">PDF gratuito · Download imediato · Sem cadastro</p>
+            <section id="atividades" class="activity-gallery" aria-labelledby="activities-title" aria-roledescription="carrossel">
+              <span class="gallery-label">Conheça as atividades</span>
+              <h2 id="activities-title">Veja o material por dentro</h2>
+              <p>Explore algumas das atividades que fazem parte do kit.</p>
+              <div class="activity-track" id="activity-track" tabindex="0" aria-label="Páginas das atividades. Use as teclas direcionais para navegar.">
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="1 de 10"><img src="assets/atividades/atividade-01.jpg" width="990" height="1400" alt="Página 1 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="2 de 10"><img src="assets/atividades/atividade-02.jpg" width="990" height="1400" alt="Página 2 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="3 de 10"><img src="assets/atividades/atividade-03.jpg" width="990" height="1400" alt="Página 3 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="4 de 10"><img src="assets/atividades/atividade-04.jpg" width="990" height="1400" alt="Página 4 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="5 de 10"><img src="assets/atividades/atividade-05.jpg" width="990" height="1400" alt="Página 5 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="6 de 10"><img src="assets/atividades/atividade-06.jpg" width="990" height="1400" alt="Página 6 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="7 de 10"><img src="assets/atividades/atividade-07.jpg" width="990" height="1400" alt="Página 7 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="8 de 10"><img src="assets/atividades/atividade-08.jpg" width="990" height="1400" alt="Página 8 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="9 de 10"><img src="assets/atividades/atividade-09.jpg" width="990" height="1400" alt="Página 9 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="10 de 10"><img src="assets/atividades/atividade-10.jpg" width="990" height="1400" alt="Página 10 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+              </div>
+              <div class="gallery-controls" hidden>
+                <button type="button" id="activity-prev" aria-controls="activity-track" disabled>Anterior</button>
+                <span id="activity-count" role="status" aria-live="polite" aria-atomic="true">1 de 10</span>
+                <button type="button" id="activity-next" aria-controls="activity-track">Próxima</button>
+              </div>
+              <p class="gallery-hint">Deslize para ver mais atividades</p>
             </section>
 
             <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-zinc-900/80 border border-white/5">
@@ -212,15 +222,15 @@
           </div>
 
           <div class="hero-product lg:col-span-5">
-            <section id="produto" class="sample-card purchase-card" aria-labelledby="purchase-title">
-              <span class="sample-badge">Kit completo · 1.000 atividades</span>
+            <section id="produto" class="offer-card purchase-card" aria-labelledby="purchase-title">
+              <span class="offer-badge">Kit completo · 1.000 atividades</span>
               <h2 id="purchase-title">Tudo pronto para suas próximas aulas!</h2>
               <p>Adquira o kit completo com 1.000 atividades em PDF para imprimir e tornar a aprendizagem mais divertida.</p>
             <a href="https://pay.hotmart.com/H108180859P?off=rkvpy6ps&amp;hotfeature=51" class="hero-purchase purchase-button">
               <span>Quero Garantir o Kit Agora</span>
               <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
             </a>
-              <p class="sample-note">Compra pela Hotmart · Produto 100% digital</p>
+              <p class="offer-note">Compra pela Hotmart · Produto 100% digital</p>
             </section>
             <div class="relative w-full max-w-md">
               <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-primary to-secondary opacity-30 blur-xl"></div>
@@ -432,6 +442,7 @@
   </footer>
 
 
+  <script src="assets/carousel.js" defer></script>
 </body>
 </html>
 
