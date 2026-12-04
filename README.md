@@ -28,3 +28,7 @@ Origem: https://marcelopgama96.hotmart.host/pequenos-aprendizes-kit-com-1-000-at
 ## Galeria de atividades
 
 A seção `#atividades` apresenta cinco páginas como imagens em uma grade fixa responsiva, respeitando as margens da página. As imagens ficam em `assets/atividades/`.
+
+## Medição de visitas
+
+Google Analytics: G-0NZ4FK8MVG, instalado diretamente, substituindo o contêiner GTM anterior. O Analytics mede visualizações e tempo de interação com a página em foco. O arquivo assets/analytics.js envia purchase_click para cliques no checkout (não confirma uma compra) e download_click para links de arquivos, caso sejam adicionados. Não há downloads na página atual. Os eventos personalizados omitem parâmetros de consulta e fragmentos dos links. Os relatórios ficam na conta do Analytics; não são salvos neste repositório.
