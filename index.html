@@ -125,6 +125,13 @@
     .gallery-controls button:focus-visible, .activity-track:focus-visible { outline: 2px solid #4bffc9; outline-offset: 4px; }
     .activity-gallery .gallery-hint { margin-top: 12px; text-align: center; font-size: 14px; }
     @media(max-width:480px) { .activity-gallery { padding: 22px 16px; } }
+    .activity-gallery { width: 100%; padding: 48px 0; border-radius: 0; border-left: 0; border-right: 0; }
+    .activity-gallery > .gallery-label, .activity-gallery > h2, .activity-gallery > p { display: block; padding-left: 24px; padding-right: 24px; text-align: center; }
+    .activity-track { gap: 20px; padding: 0 24px 16px; background: transparent; border-radius: 0; scroll-padding-left: 24px; }
+    .activity-slide { flex: 0 0 clamp(260px, 30vw, 420px); background: #fff; border-radius: 12px; overflow: hidden; }
+    .activity-slide img { width: 100%; height: auto; max-height: none; }
+    .gallery-controls { max-width: 440px; margin: 20px auto 0; padding: 0 24px; }
+    @media(max-width:480px) { .activity-gallery { padding: 32px 0; } .activity-track { gap: 14px; padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px; } .activity-slide { flex-basis: 85%; } }
   </style>
 
 </head>
@@ -169,29 +176,7 @@
               Mais praticidade para preparar suas aulas e tornar a aprendizagem divertida! O kit definitivo pronto para imprimir e utilizar com crianças de 4 a 5 anos.
             </p>
 
-            <section id="atividades" class="activity-gallery" aria-labelledby="activities-title" aria-roledescription="carrossel">
-              <span class="gallery-label">Conheça as atividades</span>
-              <h2 id="activities-title">Veja o material por dentro</h2>
-              <p>Explore algumas das atividades que fazem parte do kit.</p>
-              <div class="activity-track" id="activity-track" tabindex="0" aria-label="Páginas das atividades. Use as teclas direcionais para navegar.">
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="1 de 10"><img src="assets/atividades/atividade-01.jpg" width="990" height="1400" alt="Página 1 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="2 de 10"><img src="assets/atividades/atividade-02.jpg" width="990" height="1400" alt="Página 2 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="3 de 10"><img src="assets/atividades/atividade-03.jpg" width="990" height="1400" alt="Página 3 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="4 de 10"><img src="assets/atividades/atividade-04.jpg" width="990" height="1400" alt="Página 4 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="5 de 10"><img src="assets/atividades/atividade-05.jpg" width="990" height="1400" alt="Página 5 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="6 de 10"><img src="assets/atividades/atividade-06.jpg" width="990" height="1400" alt="Página 6 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="7 de 10"><img src="assets/atividades/atividade-07.jpg" width="990" height="1400" alt="Página 7 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="8 de 10"><img src="assets/atividades/atividade-08.jpg" width="990" height="1400" alt="Página 8 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="9 de 10"><img src="assets/atividades/atividade-09.jpg" width="990" height="1400" alt="Página 9 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="10 de 10"><img src="assets/atividades/atividade-10.jpg" width="990" height="1400" alt="Página 10 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
-              </div>
-              <div class="gallery-controls" hidden>
-                <button type="button" id="activity-prev" aria-controls="activity-track" disabled>Anterior</button>
-                <span id="activity-count" role="status" aria-live="polite" aria-atomic="true">1 de 10</span>
-                <button type="button" id="activity-next" aria-controls="activity-track">Próxima</button>
-              </div>
-              <p class="gallery-hint">Deslize para ver mais atividades</p>
-            </section>
+
 
             <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-zinc-900/80 border border-white/5">
                 <div class="flex -space-x-2">
@@ -232,21 +217,35 @@
             </a>
               <p class="offer-note">Compra pela Hotmart · Produto 100% digital</p>
             </section>
-            <div class="relative w-full max-w-md">
-              <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-primary to-secondary opacity-30 blur-xl"></div>
-              <div class="relative rounded-2xl bg-zinc-900 border border-white/10 p-4 shadow-2xl">
-                <img src="assets/kit-infantil.png" alt="Capa do Kit Pequenos Aprendizes" class="rounded-xl w-full h-auto object-cover shadow-lg">
-                <div class="mt-4 flex items-center justify-between text-xs text-zinc-400 px-2">
-                  <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Formato A4 Pronto</span>
-                  <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"></path></svg> PDF Digital</span>
-                </div>
-              </div>
-            </div>
           </div>
 
         </div>
       </div>
     </section>
+
+            <section id="atividades" class="activity-gallery" aria-labelledby="activities-title" aria-roledescription="carrossel">
+              <span class="gallery-label">Conheça as atividades</span>
+              <h2 id="activities-title">Veja o material por dentro</h2>
+              <p>Explore algumas das atividades que fazem parte do kit.</p>
+              <div class="activity-track" id="activity-track" tabindex="0" aria-label="Páginas das atividades. Use as teclas direcionais para navegar.">
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="1 de 10"><img src="assets/atividades/atividade-01.jpg" width="990" height="1400" alt="Página 1 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="2 de 10"><img src="assets/atividades/atividade-02.jpg" width="990" height="1400" alt="Página 2 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="3 de 10"><img src="assets/atividades/atividade-03.jpg" width="990" height="1400" alt="Página 3 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="4 de 10"><img src="assets/atividades/atividade-04.jpg" width="990" height="1400" alt="Página 4 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="5 de 10"><img src="assets/atividades/atividade-05.jpg" width="990" height="1400" alt="Página 5 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="6 de 10"><img src="assets/atividades/atividade-06.jpg" width="990" height="1400" alt="Página 6 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="7 de 10"><img src="assets/atividades/atividade-07.jpg" width="990" height="1400" alt="Página 7 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="8 de 10"><img src="assets/atividades/atividade-08.jpg" width="990" height="1400" alt="Página 8 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="9 de 10"><img src="assets/atividades/atividade-09.jpg" width="990" height="1400" alt="Página 9 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+                <figure class="activity-slide" role="group" aria-roledescription="slide" aria-label="10 de 10"><img src="assets/atividades/atividade-10.jpg" width="990" height="1400" alt="Página 10 de atividades do kit Pequenos Aprendizes" loading="lazy" decoding="async"></figure>
+              </div>
+              <div class="gallery-controls" hidden>
+                <button type="button" id="activity-prev" aria-controls="activity-track" disabled>Anterior</button>
+                <span id="activity-count" role="status" aria-live="polite" aria-atomic="true">1 de 10</span>
+                <button type="button" id="activity-next" aria-controls="activity-track">Próxima</button>
+              </div>
+              <p class="gallery-hint">Deslize para ver mais atividades</p>
+            </section>
 
     <!-- O que você encontra no kit (Grid de Áreas) -->
     <section class="py-24 bg-[#121214] border-t border-white/5 relative">
