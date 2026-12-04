@@ -27,4 +27,4 @@ Origem: https://marcelopgama96.hotmart.host/pequenos-aprendizes-kit-com-1-000-at
 
 ## Galeria de atividades
 
-A seção `#atividades` apresenta dez páginas como imagens em um carrossel com navegação por botões, teclado e toque. As imagens ficam em `assets/atividades/` e o comportamento em `assets/carousel.js`. Não há PDF para download na versão atual.
+A seção `#atividades` apresenta cinco páginas como imagens em uma grade fixa responsiva, respeitando as margens da página. As imagens ficam em `assets/atividades/`.
